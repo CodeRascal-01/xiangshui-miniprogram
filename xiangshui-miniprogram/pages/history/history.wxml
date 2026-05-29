@@ -1,0 +1,40 @@
+<!--pages/history/history.wxml-->
+<view class="container">
+  <!-- 顶部清空按钮 -->
+  <view class="header" wx:if="{{!isEmpty}}">
+    <text class="header-title">共{{groupedRecords.length}}组记录</text>
+    <view class="clear-btn" bindtap="onClearAll">
+      <text class="clear-icon">✕</text>
+      <text>清空</text>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{isEmpty}}">
+    <view class="empty-icon-wrap">
+      <text class="empty-icon">📋</text>
+    </view>
+    <text class="empty-text">暂无浏览记录</text>
+    <text class="empty-desc">去逛逛，发现更多好物</text>
+  </view>
+
+  <!-- 记录列表 -->
+  <view class="record-list" wx:if="{{!isEmpty}}">
+    <view class="date-group" wx:for="{{groupedRecords}}" wx:key="label">
+      <view class="date-label">
+        <view class="date-dot"></view>
+        <text>{{item.label}}</text>
+      </view>
+      <view class="record-items">
+        <view class="record-item" wx:for="{{item.items}}" wx:for-item="product" wx:key="id" bindtap="onProductTap" data-name="{{product.name}}">
+          <image class="product-img" src="{{product.image}}" mode="aspectFill"></image>
+          <view class="product-info">
+            <text class="product-name">{{product.name}}</text>
+            <text class="product-price">¥{{product.price}}</text>
+          </view>
+          <text class="browse-time">{{product.time}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

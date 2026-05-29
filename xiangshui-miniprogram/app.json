@@ -1,0 +1,84 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/category/category",
+    "pages/video/video",
+    "pages/map/map",
+    "pages/profile/profile",
+    "pages/login/login",
+    "pages/order/order",
+    "pages/cart/cart",
+    "pages/favorite/favorite",
+    "pages/address/address",
+    "pages/coupon/coupon",
+    "pages/points/points",
+    "pages/history/history",
+    "pages/member/member",
+    "pages/settings/settings",
+    "pages/feedback/feedback",
+    "pages/privacy/privacy"
+  ],
+  "subpackages": [
+    {
+      "root": "assets/video",
+      "name": "videoAssets",
+      "pages": []
+    }
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#d4a574",
+    "navigationBarTitleText": "香水售卖",
+    "navigationBarTextStyle": "white"
+  },
+  "tabBar": {
+    "color": "#999",
+    "selectedColor": "#d4a574",
+    "backgroundColor": "#fff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "images/home.jpg",
+        "selectedIconPath": "images/home-active.jpg"
+      },
+      {
+        "pagePath": "pages/category/category",
+        "text": "分类",
+        "iconPath": "images/category.jpg",
+        "selectedIconPath": "images/category-active.jpg"
+      },
+      {
+        "pagePath": "pages/video/video",
+        "text": "视频",
+        "iconPath": "images/video.jpg",
+        "selectedIconPath": "images/video-active.jpg"
+      },
+      {
+        "pagePath": "pages/map/map",
+        "text": "门店",
+        "iconPath": "images/map.jpg",
+        "selectedIconPath": "images/map-active.jpg"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的",
+        "iconPath": "images/profile.jpg",
+        "selectedIconPath": "images/profile-active.jpg"
+      }
+    ]
+  },
+  "permission": {
+    "scope.userLocation": {
+      "desc": "你的位置信息将用于查找附近的香水门店"
+    }
+  },
+  "requiredPrivateInfos": [
+    "getLocation",
+    "chooseLocation"
+  ],
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

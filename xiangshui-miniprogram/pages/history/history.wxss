@@ -1,0 +1,158 @@
+/* pages/history/history.wxss */
+.container {
+  min-height: 100vh;
+  background-color: #f8f5f0;
+  padding-bottom: 40rpx;
+}
+
+/* 顶部栏 */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24rpx 32rpx;
+  background-color: #fff;
+  border-bottom: 1rpx solid #f0ebe3;
+}
+
+.header-title {
+  font-size: 26rpx;
+  color: #999;
+}
+
+.clear-btn {
+  display: flex;
+  align-items: center;
+  padding: 10rpx 24rpx;
+  border: 1rpx solid #ddd;
+  border-radius: 30rpx;
+  font-size: 24rpx;
+  color: #999;
+}
+
+.clear-btn .clear-icon {
+  font-size: 22rpx;
+  margin-right: 6rpx;
+}
+
+.clear-btn:active {
+  background-color: #f5f5f5;
+}
+
+/* 空状态 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-top: 240rpx;
+}
+
+.empty-icon-wrap {
+  width: 160rpx;
+  height: 160rpx;
+  background-color: #f0ebe3;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 32rpx;
+}
+
+.empty-icon {
+  font-size: 64rpx;
+}
+
+.empty-text {
+  font-size: 30rpx;
+  color: #999;
+  margin-bottom: 12rpx;
+}
+
+.empty-desc {
+  font-size: 24rpx;
+  color: #ccc;
+}
+
+/* 日期分组 */
+.date-group {
+  margin-top: 24rpx;
+}
+
+.date-label {
+  display: flex;
+  align-items: center;
+  padding: 16rpx 32rpx;
+  font-size: 26rpx;
+  color: #999;
+}
+
+.date-dot {
+  width: 12rpx;
+  height: 12rpx;
+  background-color: #d4a574;
+  border-radius: 50%;
+  margin-right: 16rpx;
+}
+
+/* 记录项 */
+.record-items {
+  background-color: #fff;
+  margin: 0 24rpx;
+  border-radius: 16rpx;
+  overflow: hidden;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.04);
+}
+
+.record-item {
+  display: flex;
+  align-items: center;
+  padding: 24rpx;
+  border-bottom: 1rpx solid #f8f5f0;
+}
+
+.record-item:last-child {
+  border-bottom: none;
+}
+
+.record-item:active {
+  background-color: #faf7f2;
+}
+
+.product-img {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 12rpx;
+  background-color: #f0ebe3;
+  flex-shrink: 0;
+}
+
+.product-info {
+  flex: 1;
+  margin-left: 24rpx;
+  display: flex;
+  flex-direction: column;
+}
+
+.product-name {
+  font-size: 28rpx;
+  color: #333;
+  margin-bottom: 12rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 320rpx;
+}
+
+.product-price {
+  font-size: 30rpx;
+  color: #d4a574;
+  font-weight: 600;
+}
+
+.browse-time {
+  font-size: 22rpx;
+  color: #ccc;
+  flex-shrink: 0;
+  margin-left: 16rpx;
+}

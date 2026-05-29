@@ -1,0 +1,330 @@
+/* pages/member/member.wxss */
+.container {
+  min-height: 100vh;
+  background-color: #f8f5f0;
+  padding-bottom: 40rpx;
+}
+
+/* 会员卡片 */
+.member-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.card-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 50%, #1a1a1a 100%);
+}
+
+.card-bg::before {
+  content: '';
+  position: absolute;
+  top: -60rpx;
+  right: -60rpx;
+  width: 240rpx;
+  height: 240rpx;
+  background: radial-gradient(circle, rgba(212, 165, 116, 0.15) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+.card-bg::after {
+  content: '';
+  position: absolute;
+  bottom: -40rpx;
+  left: -40rpx;
+  width: 180rpx;
+  height: 180rpx;
+  background: radial-gradient(circle, rgba(212, 165, 116, 0.1) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+.card-content {
+  position: relative;
+  z-index: 1;
+  padding: 48rpx 32rpx 40rpx;
+}
+
+.user-row {
+  display: flex;
+  align-items: center;
+}
+
+.avatar {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  border: 3rpx solid rgba(212, 165, 116, 0.6);
+  flex-shrink: 0;
+}
+
+.user-info {
+  flex: 1;
+  margin-left: 24rpx;
+}
+
+.nickname {
+  font-size: 34rpx;
+  color: #fff;
+  font-weight: 600;
+  display: block;
+  margin-bottom: 10rpx;
+}
+
+.level-badge {
+  display: inline-flex;
+  align-items: center;
+  background: linear-gradient(90deg, rgba(212, 165, 116, 0.2), rgba(212, 165, 116, 0.1));
+  border: 1rpx solid rgba(212, 165, 116, 0.4);
+  border-radius: 20rpx;
+  padding: 4rpx 16rpx;
+}
+
+.level-icon {
+  font-size: 22rpx;
+  margin-right: 6rpx;
+}
+
+.level-text {
+  font-size: 22rpx;
+  color: #d4a574;
+}
+
+.points-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16rpx 28rpx;
+  background: rgba(212, 165, 116, 0.15);
+  border-radius: 16rpx;
+  border: 1rpx solid rgba(212, 165, 116, 0.3);
+}
+
+.points-num {
+  font-size: 36rpx;
+  color: #d4a574;
+  font-weight: 700;
+}
+
+.points-label {
+  font-size: 20rpx;
+  color: rgba(212, 165, 116, 0.8);
+  margin-top: 4rpx;
+}
+
+/* 成长值 */
+.growth-section {
+  margin: -20rpx 24rpx 0;
+  background-color: #fff;
+  border-radius: 16rpx;
+  padding: 28rpx 32rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.06);
+  position: relative;
+  z-index: 2;
+}
+
+.growth-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.growth-title {
+  font-size: 28rpx;
+  color: #333;
+  font-weight: 600;
+}
+
+.growth-level {
+  font-size: 24rpx;
+  color: #d4a574;
+}
+
+.progress-bar {
+  position: relative;
+  height: 12rpx;
+  background-color: #f0ebe3;
+  border-radius: 6rpx;
+  overflow: visible;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #d4a574, #e8c9a0);
+  border-radius: 6rpx;
+  transition: width 0.6s ease;
+}
+
+.progress-dot {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 20rpx;
+  height: 20rpx;
+  background-color: #d4a574;
+  border: 4rpx solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 2rpx 6rpx rgba(212, 165, 116, 0.4);
+}
+
+.growth-next {
+  font-size: 22rpx;
+  color: #999;
+  margin-top: 16rpx;
+  display: block;
+}
+
+/* 通用标题 */
+.section-title {
+  display: flex;
+  align-items: center;
+  padding: 32rpx 32rpx 20rpx;
+  font-size: 30rpx;
+  color: #333;
+  font-weight: 600;
+}
+
+.title-bar {
+  width: 6rpx;
+  height: 28rpx;
+  background-color: #d4a574;
+  border-radius: 3rpx;
+  margin-right: 16rpx;
+}
+
+/* 会员权益 */
+.benefits-section {
+  margin-top: 16rpx;
+}
+
+.benefits-list {
+  margin: 0 24rpx;
+  background-color: #fff;
+  border-radius: 16rpx;
+  overflow: hidden;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.04);
+}
+
+.benefit-item {
+  display: flex;
+  align-items: center;
+  padding: 28rpx 24rpx;
+  border-bottom: 1rpx solid #f8f5f0;
+}
+
+.benefit-item:last-child {
+  border-bottom: none;
+}
+
+.benefit-item:active {
+  background-color: #faf7f2;
+}
+
+.benefit-icon-wrap {
+  width: 72rpx;
+  height: 72rpx;
+  background: linear-gradient(135deg, #fdf6ee, #f8edd8);
+  border-radius: 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.benefit-icon {
+  font-size: 32rpx;
+}
+
+.benefit-info {
+  flex: 1;
+  margin-left: 24rpx;
+}
+
+.benefit-title {
+  font-size: 28rpx;
+  color: #333;
+  font-weight: 500;
+  display: block;
+  margin-bottom: 6rpx;
+}
+
+.benefit-desc {
+  font-size: 22rpx;
+  color: #999;
+}
+
+.benefit-arrow {
+  font-size: 36rpx;
+  color: #ccc;
+  flex-shrink: 0;
+}
+
+/* 积分兑换 */
+.exchange-section {
+  margin-top: 16rpx;
+}
+
+.exchange-list {
+  margin: 0 24rpx;
+  background-color: #fff;
+  border-radius: 16rpx;
+  overflow: hidden;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.04);
+}
+
+.exchange-item {
+  display: flex;
+  align-items: center;
+  padding: 24rpx;
+  border-bottom: 1rpx solid #f8f5f0;
+}
+
+.exchange-item:last-child {
+  border-bottom: none;
+}
+
+.exchange-item:active {
+  background-color: #faf7f2;
+}
+
+.exchange-img {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 12rpx;
+  background-color: #f0ebe3;
+  flex-shrink: 0;
+}
+
+.exchange-info {
+  flex: 1;
+  margin-left: 20rpx;
+}
+
+.exchange-name {
+  font-size: 28rpx;
+  color: #333;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.exchange-points {
+  font-size: 24rpx;
+  color: #d4a574;
+  font-weight: 600;
+}
+
+.exchange-btn {
+  padding: 12rpx 32rpx;
+  background: linear-gradient(135deg, #d4a574, #c4956a);
+  border-radius: 30rpx;
+  flex-shrink: 0;
+}
+
+.exchange-btn text {
+  font-size: 24rpx;
+  color: #fff;
+}

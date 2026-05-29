@@ -1,0 +1,38 @@
+<!--pages/map/map.wxml-->
+<view class="container">
+  <!-- 经纬度信息栏 -->
+  <view class="location-bar">
+    <text class="location-icon">📍</text>
+    <text class="location-text">石家庄市市中心</text>
+    <text class="location-coord">{{locationText}}</text>
+  </view>
+
+  <!-- 地图 -->
+  <map class="map"
+       id="myMap"
+       latitude="{{latitude}}"
+       longitude="{{longitude}}"
+       scale="14"
+       markers="{{markers}}"
+       enable-scroll>
+  </map>
+
+  <!-- 门店列表 -->
+  <view class="store-section">
+    <view class="section-title">
+      <text class="title-text">附近门店</text>
+      <text class="title-sub">共{{stores.length}}家</text>
+    </view>
+    <view class="store-list">
+      <view class="store-item" wx:for="{{stores}}" wx:key="id" bindtap="goStore" data-index="{{index}}">
+        <view class="store-icon">📍</view>
+        <view class="store-info">
+          <text class="store-name">{{item.name}}</text>
+          <text class="store-addr">{{item.address}}</text>
+          <text class="store-time">{{item.time}}</text>
+        </view>
+        <view class="store-distance">{{item.distance}}</view>
+      </view>
+    </view>
+  </view>
+</view>

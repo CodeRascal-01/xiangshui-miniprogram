@@ -1,0 +1,40 @@
+<!--pages/login/login.wxml-->
+<view class="container">
+  <view class="login-header">
+    <image class="login-logo" src="/images/logo.jpg" mode="aspectFit"></image>
+    <text class="login-title">香水售卖</text>
+    <text class="login-subtitle">发现属于你的独特香味</text>
+  </view>
+
+  <!-- 登录表单 -->
+  <view class="login-form">
+    <view class="form-item">
+      <text class="form-label">用户名</text>
+      <input class="form-input"
+             placeholder="请输入用户名"
+             value="{{username}}"
+             bindinput="onUsernameInput"/>
+    </view>
+    <view class="form-item">
+      <text class="form-label">密码</text>
+      <input class="form-input"
+             placeholder="请输入密码"
+             password="true"
+             value="{{password}}"
+             bindinput="onPasswordInput"/>
+    </view>
+
+    <button class="login-btn" bindtap="login">登录</button>
+
+    <view class="divider">
+      <view class="divider-line"></view>
+      <text class="divider-text">其他登录方式</text>
+      <view class="divider-line"></view>
+    </view>
+
+    <!-- 微信一键登录 -->
+    <button class="wechat-btn" open-type="getUserInfo" bindgetuserinfo="wechatLogin">
+      微信一键登录
+    </button>
+  </view>
+</view>

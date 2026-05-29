@@ -1,0 +1,58 @@
+<!--pages/video/video.wxml-->
+<view class="container">
+  <!-- 视频播放器 -->
+  <view class="video-wrapper">
+    <view class="video-cover-wrap">
+      <video class="video-player"
+             id="myVideo"
+             src="{{currentVideo.src}}"
+             controls
+             autoplay="{{false}}"
+             loop="{{false}}"
+             muted="{{false}}"
+             enable-danmu
+             danmu-btn
+             show-danmu-btn
+             bindplay="onVideoPlay"
+             bindtimeupdate="onTimeUpdate"
+             bindended="onVideoEnded">
+      </video>
+      <image wx:if="{{showCover}}" class="video-cover-img" src="{{currentVideo.poster}}" mode="aspectFill" bindtap="onCoverTap"></image>
+      <view wx:if="{{showCover}}" class="cover-play-icon" bindtap="onCoverTap">▶</view>
+    </view>
+
+    <!-- 弹幕输入 -->
+    <view class="danmu-input-bar">
+      <input class="danmu-input"
+             placeholder="发送弹幕..."
+             value="{{danmuText}}"
+             bindinput="onDanmuInput"
+             bindconfirm="sendDanmu"/>
+      <button class="danmu-btn" size="mini" bindtap="sendDanmu">发送</button>
+    </view>
+  </view>
+
+  <!-- 视频列表 -->
+  <view class="section">
+    <view class="section-title">
+      <text class="title-text">推荐视频</text>
+    </view>
+    <view class="video-list">
+      <view class="video-item" wx:for="{{videoList}}" wx:key="id" bindtap="playVideo" data-index="{{index}}">
+        <view class="video-thumb">
+          <image class="thumb-img" src="{{item.poster}}" mode="aspectFill"></image>
+          <view class="play-icon">▶</view>
+          <text class="video-duration">{{item.duration}}</text>
+        </view>
+        <view class="video-info">
+          <text class="video-title">{{item.title}}</text>
+          <text class="video-desc">{{item.desc}}</text>
+          <view class="video-meta">
+            <text class="meta-text">{{item.views}}次播放</text>
+            <text class="meta-text">{{item.likes}}赞</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,44 @@
+<!--pages/settings/settings.wxml-->
+<view class="settings-page">
+  <!-- 菜单列表 -->
+  <view class="menu-group">
+    <view class="menu-item" bindtap="onAccountSecurity">
+      <text class="menu-label">账号与安全</text>
+      <view class="menu-arrow-wrap">
+        <text class="menu-arrow">></text>
+      </view>
+    </view>
+
+    <view class="menu-item">
+      <text class="menu-label">消息通知</text>
+      <switch checked="{{notifyEnabled}}" bindchange="onNotifyChange" color="#d4a574" />
+    </view>
+
+    <view class="menu-item" bindtap="onClearCache">
+      <text class="menu-label">清除缓存</text>
+      <view class="menu-arrow-wrap">
+        <text class="menu-extra">{{cacheSize}}</text>
+        <text class="menu-arrow">></text>
+      </view>
+    </view>
+
+    <view class="menu-item" bindtap="onCheckUpdate">
+      <text class="menu-label">检查更新</text>
+      <view class="menu-arrow-wrap">
+        <text class="menu-arrow">></text>
+      </view>
+    </view>
+
+    <view class="menu-item" bindtap="onAbout">
+      <text class="menu-label">关于香水售卖</text>
+      <view class="menu-arrow-wrap">
+        <text class="menu-arrow">></text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 退出登录按钮 -->
+  <view class="logout-section">
+    <button class="logout-btn" bindtap="onLogout">退出登录</button>
+  </view>
+</view>

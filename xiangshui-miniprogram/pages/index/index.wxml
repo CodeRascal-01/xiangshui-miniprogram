@@ -1,0 +1,73 @@
+<!--pages/index/index.wxml-->
+<view class="container">
+  <!-- 背景音乐按钮 -->
+  <view class="music-btn {{isPlaying ? 'playing' : ''}}" bindtap="toggleMusic">
+    <text class="music-icon">{{isPlaying ? '🎵' : '🔇'}}</text>
+  </view>
+
+  <!-- 轮播图 -->
+  <swiper class="swiper" indicator-dots autoplay interval="3000" circular>
+    <swiper-item>
+      <image class="swiper-img" src="/images/20200218201524.jpg" mode="aspectFill"></image>
+    </swiper-item>
+    <swiper-item>
+      <image class="swiper-img" src="/images/屏幕截图 2026-05-28 001048.jpg" mode="aspectFill"></image>
+    </swiper-item>
+    <swiper-item>
+      <image class="swiper-img" src="/images/屏幕截图 2026-05-28 001141.jpg" mode="aspectFill"></image>
+    </swiper-item>
+  </swiper>
+
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <icon type="search" size="16" color="#999"></icon>
+    <input class="search-input" placeholder="搜索你喜欢的香水..." placeholder-class="placeholder" bindconfirm="onSearch" value="{{searchValue}}" bindinput="onSearchInput"/>
+  </view>
+
+  <!-- 热门推荐 -->
+  <view class="section">
+    <view class="section-title">
+      <text class="title-text">热门推荐</text>
+      <text class="title-more" bindtap="goCategory">查看更多 ></text>
+    </view>
+    <scroll-view class="product-scroll" scroll-x>
+      <view class="product-item" wx:for="{{hotProducts}}" wx:key="id" bindtap="goDetail" data-id="{{item.id}}">
+        <image class="product-img" src="{{item.image}}" mode="aspectFill"></image>
+        <text class="product-name">{{item.name}}</text>
+        <text class="product-price">¥{{item.price}}</text>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 新品上市 -->
+  <view class="section">
+    <view class="section-title">
+      <text class="title-text">新品上市</text>
+      <text class="title-more" bindtap="goCategory">查看更多 ></text>
+    </view>
+    <view class="product-grid">
+      <view class="grid-item" wx:for="{{newProducts}}" wx:key="id" bindtap="goDetail" data-id="{{item.id}}">
+        <image class="grid-img" src="{{item.image}}" mode="aspectFill"></image>
+        <view class="grid-info">
+          <text class="grid-name">{{item.name}}</text>
+          <text class="grid-desc">{{item.desc}}</text>
+          <text class="grid-price">¥{{item.price}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 品牌故事 -->
+  <view class="section">
+    <view class="section-title">
+      <text class="title-text">品牌故事</text>
+    </view>
+    <view class="story-card">
+      <image class="story-img" src="/images/品牌故事图.jpg" mode="aspectFill"></image>
+      <view class="story-info">
+        <text class="story-title">关于我们</text>
+        <text class="story-text">我们致力于为您甄选全球顶级香水品牌，每一瓶香水都承载着独特的故事与情感。从经典香调到小众精品，让香味成为您个性的延伸。</text>
+      </view>
+    </view>
+  </view>
+</view>

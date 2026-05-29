@@ -1,0 +1,32 @@
+<!--pages/category/category.wxml-->
+<view class="container">
+  <!-- 左侧分类导航 -->
+  <view class="category-layout">
+    <scroll-view class="category-left" scroll-y>
+      <view class="cat-item {{activeIndex === index ? 'active' : ''}}"
+            wx:for="{{categories}}" wx:key="id"
+            bindtap="switchCategory"
+            data-index="{{index}}">
+        {{item.name}}
+      </view>
+    </scroll-view>
+
+    <!-- 右侧商品列表 -->
+    <scroll-view class="category-right" scroll-y>
+      <view class="cat-title">{{categories[activeIndex].name}}</view>
+      <view class="product-list">
+        <view class="product-card" wx:for="{{products}}" wx:key="id" bindtap="goDetail" data-id="{{item.id}}">
+          <image class="card-img" src="{{item.image}}" mode="aspectFill"></image>
+          <view class="card-info">
+            <text class="card-name">{{item.name}}</text>
+            <text class="card-desc">{{item.desc}}</text>
+            <view class="card-bottom">
+              <text class="card-price">¥{{item.price}}</text>
+              <view class="add-cart" catchtap="addToCart" data-id="{{item.id}}">加入购物车</view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+</view>

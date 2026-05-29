@@ -1,0 +1,212 @@
+/* pages/index/index.wxss */
+.container {
+  padding: 0;
+  padding-bottom: 20rpx;
+}
+
+/* 背景音乐按钮 */
+.music-btn {
+  position: fixed;
+  right: 30rpx;
+  top: 100rpx;
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  background: rgba(212, 165, 116, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.15);
+}
+
+.music-btn.playing {
+  animation: rotate 3s linear infinite;
+}
+
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.music-icon {
+  font-size: 40rpx;
+  color: #fff;
+}
+
+/* 轮播图 */
+.swiper {
+  width: 100%;
+  height: 400rpx;
+}
+
+.swiper-img {
+  width: 100%;
+  height: 400rpx;
+}
+
+/* 搜索栏 */
+.search-bar {
+  display: flex;
+  align-items: center;
+  margin: 20rpx 30rpx;
+  padding: 16rpx 24rpx;
+  background: #fff;
+  border-radius: 40rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.06);
+}
+
+.search-input {
+  flex: 1;
+  margin-left: 12rpx;
+  font-size: 28rpx;
+  height: 48rpx;
+}
+
+.placeholder {
+  color: #bbb;
+  font-size: 28rpx;
+}
+
+/* 区块标题 */
+.section {
+  margin: 30rpx 30rpx 0;
+}
+
+.section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.title-text {
+  font-size: 34rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.title-more {
+  font-size: 24rpx;
+  color: #d4a574;
+}
+
+/* 横向滚动商品 */
+.product-scroll {
+  white-space: nowrap;
+}
+
+.product-item {
+  display: inline-block;
+  width: 240rpx;
+  margin-right: 20rpx;
+  background: #fff;
+  border-radius: 16rpx;
+  overflow: hidden;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.06);
+}
+
+.product-img {
+  width: 240rpx;
+  height: 240rpx;
+}
+
+.product-name {
+  display: block;
+  font-size: 26rpx;
+  color: #333;
+  padding: 12rpx 16rpx 4rpx;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.product-price {
+  display: block;
+  font-size: 30rpx;
+  color: #d4a574;
+  font-weight: bold;
+  padding: 4rpx 16rpx 16rpx;
+}
+
+/* 网格商品 */
+.product-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.grid-item {
+  width: 340rpx;
+  background: #fff;
+  border-radius: 16rpx;
+  overflow: hidden;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.06);
+}
+
+.grid-img {
+  width: 340rpx;
+  height: 340rpx;
+}
+
+.grid-info {
+  padding: 16rpx;
+}
+
+.grid-name {
+  display: block;
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 8rpx;
+}
+
+.grid-desc {
+  display: block;
+  font-size: 24rpx;
+  color: #999;
+  margin-bottom: 12rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.grid-price {
+  display: block;
+  font-size: 32rpx;
+  color: #d4a574;
+  font-weight: bold;
+}
+
+/* 品牌故事 */
+.story-card {
+  background: #fff;
+  border-radius: 16rpx;
+  overflow: hidden;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.06);
+}
+
+.story-img {
+  width: 100%;
+  height: 300rpx;
+}
+
+.story-info {
+  padding: 24rpx;
+}
+
+.story-title {
+  display: block;
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 16rpx;
+}
+
+.story-text {
+  display: block;
+  font-size: 26rpx;
+  color: #666;
+  line-height: 1.8;
+}

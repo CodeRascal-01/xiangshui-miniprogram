@@ -1,0 +1,76 @@
+<!--pages/member/member.wxml-->
+<view class="container">
+  <!-- 会员卡片 -->
+  <view class="member-card">
+    <view class="card-bg"></view>
+    <view class="card-content">
+      <view class="user-row">
+        <image class="avatar" src="{{userInfo.avatar}}" mode="aspectFill"></image>
+        <view class="user-info">
+          <text class="nickname">{{userInfo.nickname}}</text>
+          <view class="level-badge">
+            <text class="level-icon">👑</text>
+            <text class="level-text">{{userInfo.level}}</text>
+          </view>
+        </view>
+        <view class="points-box" bindtap="onPointsTap">
+          <text class="points-num">{{userInfo.points}}</text>
+          <text class="points-label">积分</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 成长值进度条 -->
+  <view class="growth-section">
+    <view class="growth-header">
+      <text class="growth-title">成长值</text>
+      <text class="growth-level">当前 {{growthValue.current}}/{{growthValue.total}}</text>
+    </view>
+    <view class="progress-bar">
+      <view class="progress-fill" style="width: {{growthValue.percent}}%"></view>
+      <view class="progress-dot" style="left: {{growthValue.percent}}%"></view>
+    </view>
+    <text class="growth-next">距离下一等级「{{growthValue.nextLevel}}」还需 {{growthValue.total - growthValue.current}} 成长值</text>
+  </view>
+
+  <!-- 会员权益 -->
+  <view class="benefits-section">
+    <view class="section-title">
+      <text class="title-bar"></text>
+      <text>会员权益</text>
+    </view>
+    <view class="benefits-list">
+      <view class="benefit-item" wx:for="{{benefits}}" wx:key="title" bindtap="onBenefitTap" data-title="{{item.title}}">
+        <view class="benefit-icon-wrap">
+          <text class="benefit-icon">{{item.icon}}</text>
+        </view>
+        <view class="benefit-info">
+          <text class="benefit-title">{{item.title}}</text>
+          <text class="benefit-desc">{{item.desc}}</text>
+        </view>
+        <text class="benefit-arrow">›</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 积分兑换入口 -->
+  <view class="exchange-section">
+    <view class="section-title">
+      <text class="title-bar"></text>
+      <text>积分兑换</text>
+    </view>
+    <view class="exchange-list">
+      <view class="exchange-item" wx:for="{{exchangeItems}}" wx:key="name" bindtap="onExchangeTap" data-name="{{item.name}}">
+        <image class="exchange-img" src="{{item.image}}" mode="aspectFill"></image>
+        <view class="exchange-info">
+          <text class="exchange-name">{{item.name}}</text>
+          <text class="exchange-points">{{item.points}}积分</text>
+        </view>
+        <view class="exchange-btn">
+          <text>兑换</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

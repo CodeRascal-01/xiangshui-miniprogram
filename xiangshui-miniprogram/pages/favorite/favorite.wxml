@@ -1,0 +1,27 @@
+<!--pages/favorite/favorite.wxml-->
+<view class="favorite-container">
+  <!-- 有收藏数据时显示 -->
+  <view class="product-grid" wx:if="{{favoriteList.length > 0}}">
+    <view class="grid-item" wx:for="{{favoriteList}}" wx:key="id">
+      <view class="item-img-wrap" bindtap="onProductTap" data-item="{{item}}">
+        <image class="grid-img" src="{{item.image}}" mode="aspectFill"></image>
+      </view>
+      <view class="grid-info" bindtap="onProductTap" data-item="{{item}}">
+        <text class="grid-name">{{item.name}}</text>
+        <text class="grid-price">¥{{item.price}}</text>
+      </view>
+      <view class="favorite-btn" catchtap="onCancelFavorite" data-id="{{item.id}}" data-item="{{item}}">
+        <text class="heart-icon">❤️</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty" wx:if="{{favoriteList.length === 0}}">
+    <view class="empty-icon-wrap">
+      <text class="empty-icon">💔</text>
+    </view>
+    <text class="empty-text">暂无收藏</text>
+    <text class="empty-desc">去首页逛逛，收藏喜欢的香水吧</text>
+  </view>
+</view>

@@ -1,0 +1,170 @@
+/* pages/video/video.wxss */
+.container {
+  padding: 0;
+}
+
+.video-wrapper {
+  background: #000;
+}
+
+.video-cover-wrap {
+  position: relative;
+}
+
+.video-cover-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 420rpx;
+  z-index: 10;
+}
+
+.cover-play-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100rpx;
+  height: 100rpx;
+  background: rgba(0, 0, 0, 0.5);
+  border-radius: 50%;
+  color: #fff;
+  font-size: 40rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 11;
+}
+
+.video-player {
+  width: 100%;
+  height: 420rpx;
+}
+
+.danmu-input-bar {
+  display: flex;
+  align-items: center;
+  padding: 16rpx 24rpx;
+  background: #1a1a1a;
+}
+
+.danmu-input {
+  flex: 1;
+  height: 60rpx;
+  background: #333;
+  color: #fff;
+  padding: 0 20rpx;
+  border-radius: 30rpx;
+  font-size: 26rpx;
+}
+
+.danmu-btn {
+  margin-left: 16rpx;
+  background: #d4a574;
+  color: #fff;
+  border: none;
+  font-size: 26rpx;
+  padding: 0 24rpx;
+  height: 60rpx;
+  line-height: 60rpx;
+}
+
+.section {
+  margin: 30rpx;
+}
+
+.section-title {
+  margin-bottom: 20rpx;
+}
+
+.title-text {
+  font-size: 34rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.video-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.video-item {
+  display: flex;
+  background: #fff;
+  border-radius: 16rpx;
+  overflow: hidden;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.06);
+}
+
+.video-thumb {
+  position: relative;
+  width: 280rpx;
+  height: 200rpx;
+  flex-shrink: 0;
+}
+
+.thumb-img {
+  width: 100%;
+  height: 100%;
+}
+
+.play-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 60rpx;
+  height: 60rpx;
+  background: rgba(0, 0, 0, 0.5);
+  border-radius: 50%;
+  color: #fff;
+  font-size: 24rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.video-duration {
+  position: absolute;
+  bottom: 8rpx;
+  right: 8rpx;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  font-size: 20rpx;
+  padding: 2rpx 10rpx;
+  border-radius: 4rpx;
+}
+
+.video-info {
+  flex: 1;
+  padding: 16rpx;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.video-title {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.video-desc {
+  font-size: 24rpx;
+  color: #999;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.video-meta {
+  display: flex;
+}
+
+.meta-text {
+  font-size: 22rpx;
+  color: #bbb;
+  margin-right: 20rpx;
+}

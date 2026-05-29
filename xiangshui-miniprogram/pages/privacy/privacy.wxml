@@ -1,0 +1,27 @@
+<!--pages/privacy/privacy.wxml-->
+<view class="container">
+  <!-- 权限管理列表 -->
+  <view class="section">
+    <view class="section-title">权限管理</view>
+    <view class="permission-list">
+      <view class="permission-item" wx:for="{{permissions}}" wx:key="key">
+        <view class="permission-info">
+          <text class="permission-name">{{item.name}}</text>
+          <text class="permission-desc">{{item.desc}}</text>
+        </view>
+        <switch
+          checked="{{item.enabled}}"
+          color="#07c160"
+          bindchange="onToggle"
+          data-index="{{index}}"
+        />
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部说明 -->
+  <view class="footer">
+    <text class="footer-text">我们重视您的隐私保护，所有数据仅用于改善服务体验。</text>
+    <text class="privacy-link" bindtap="goPrivacyPolicy">查看隐私政策 ></text>
+  </view>
+</view>
